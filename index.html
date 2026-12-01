@@ -1310,6 +1310,17 @@
       .facebook-video-fallback { align-items: stretch; }
       .facebook-video-link { width: 100%; justify-content: center; }
     }
+  
+    /* Balanced spacing after removing the standalone Erasmus block */
+    .gropnita + .gallery {
+      margin-top: 0;
+      padding-top: clamp(52px, 7vw, 78px);
+    }
+    @media (max-width: 768px) {
+      .gropnita + .gallery {
+        padding-top: 42px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1330,7 +1341,6 @@
           <a href="#services"><i class="fas fa-hand-holding-heart"></i><span data-i18n="nav-services">Servicii</span></a>
           <a href="#team"><i class="fas fa-user-friends"></i><span data-i18n="nav-team">Echipa</span></a>
           <a href="#gropnita"><i class="fas fa-landmark"></i><span data-i18n="nav-gropnita">Gropnița</span></a>
-          <a href="#erasmus"><i class="fas fa-globe-europe"></i><span data-i18n="nav-erasmus">Erasmus</span></a>
           <a href="#gallery"><i class="fas fa-images"></i><span data-i18n="nav-gallery">Galerie</span></a>
           <a href="#news"><i class="fas fa-newspaper"></i><span data-i18n="nav-news">Noutăți</span></a>
           <a href="#support"><i class="fas fa-heart"></i><span>Susține-ne</span></a>
@@ -1393,33 +1403,6 @@
         <div class="gropnita-objective"><div class="objective-content"><div class="objective-text"><span class="obj-icon">⛪</span><p data-i18n-html="objective2"></p></div><div class="objective-carousel" data-carousel="saveni"><div class="carousel-track"><div class="carousel-slide"><img loading="lazy" decoding="async" src="images/saveni-church-1.jpg" data-i18n-alt="saveni-church1-alt" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-church placeholder-icon\'></i>'; "></div><div class="carousel-slide"><img loading="lazy" decoding="async" src="images/saveni-church-2.jpg" data-i18n-alt="saveni-church2-alt" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-church placeholder-icon\'></i>'; "></div><div class="carousel-slide"><img loading="lazy" decoding="async" src="images/saveni-church-3.jpg" data-i18n-alt="saveni-church3-alt" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-church placeholder-icon\'></i>'; "></div><div class="carousel-slide"><img loading="lazy" decoding="async" src="images/saveni-church-4.jpg" data-i18n-alt="saveni-church4-alt" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-church placeholder-icon\'></i>'; "></div></div><button class="carousel-btn prev" type="button" data-i18n-aria="carousel-prev">‹</button><button class="carousel-btn next" type="button" data-i18n-aria="carousel-next">›</button><div class="carousel-dots"></div></div></div></div>
       </div></div></div></div>
     </section>
-
-
-    <section class="erasmus-announcement-section" id="erasmus">
-      <div class="section-header-ai">
-        <div class="erasmus-header"><h2><span data-i18n="erasmus-title">Erasmus</span></h2><div class="divider"></div></div>
-        <button class="ai-read-btn" type="button" onclick="readSection('erasmus', this)" data-read-kind="section" data-i18n-aria="read-section"><i class="fas fa-head-side-brain"></i> <span class="speech-label" data-i18n="listen">Ascultă</span></button>
-      </div>
-      <aside class="action-funding-banner" data-i18n-aria="action-funding-aria" aria-label="Informații privind finanțarea proiectului ACTION">
-        <div class="action-funding-flags" aria-hidden="true">
-          <span title="România">🇷🇴</span>
-          <span title="Uniunea Europeană">🇪🇺</span>
-        </div>
-        <div class="action-funding-content">
-          <div class="action-funding-pills" aria-hidden="true">
-            <span class="action-pill action">ACTION</span>
-            <span class="action-pill erasmus">Erasmus+</span>
-          </div>
-          <div class="action-funding-title" data-i18n-html="action-project-title">Proiectul <strong>ACTION</strong> – Seniors Active in the Community</div>
-          <div class="action-project-number"><strong data-i18n="action-project-number-label">Nr. proiect</strong>: 2024-2-RO01-KA210-ADU-000278611</div>
-          <div class="action-cofunded">
-            <span aria-hidden="true">🇪🇺</span>
-            <strong data-i18n="action-cofunded">Cofinanțat de Uniunea Europeană</strong>
-            <span data-i18n-html="action-through-programme">prin Programul <span class="erasmus-highlight-word">Erasmus+</span>.</span>
-          </div>
-        </div>
-      </aside>
-</section>
 
     <section class="gallery" id="gallery"><div class="gallery-header"><h2><span data-i18n="gallery-title"></span></h2><div class="divider"></div></div><div class="gallery-masonry" id="galleryMasonry"><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery1.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery2.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery3.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery4.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery5.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery6.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery7.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery8.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery9.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery10.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery11.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery12.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery13.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery14.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery15.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery16.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery17.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery18.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery19.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery20.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery21.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery22.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery23.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery24.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery25.jpg" data-i18n-alt="gallery-alt"></div><div class="gallery-item"><img loading="lazy" decoding="async" src="images/gallery26.jpg" data-i18n-alt="gallery-alt"></div></div></section>
 
