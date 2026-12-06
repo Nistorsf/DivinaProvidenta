@@ -243,18 +243,27 @@
     /* ---------- ABOUT ---------- */
     .about { padding: 30px 0 20px; margin-bottom: 10px; animation: fadeUp 0.8s ease-out 0.2s both; }
     .about-content { display: flex; flex-direction: column; gap: 20px; }
-    .mission-card { background: #f5ede4; padding: 24px 20px; border-radius: 28px; box-shadow: 0 8px 24px -8px rgba(166,124,82,0.10), inset 0 1px 0 rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.3); text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
-    .mission-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -8px rgba(166,124,82,0.14); }
-    .mission-card p { font-size: 0.95rem; max-width: 760px; margin: 0 auto; color: #4d3a2c; line-height: 1.7; }
-    .mission-card .big-icon { font-size: 2rem; color: #a67c52; margin-bottom: 8px; display: block; }
+    .mission-card { background: #fffaf5; padding: 0 0 26px; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 30px -16px rgba(90,64,48,0.18), inset 0 1px 0 rgba(255,255,255,0.75); border: 1px solid rgba(166,124,82,0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+    .mission-card:hover { transform: translateY(-3px); box-shadow: 0 18px 38px -18px rgba(90,64,48,0.22); }
+    .mission-card p { font-size: 0.95rem; max-width: 760px; margin: 0 auto; padding: 0 24px; color: #4d3a2c; line-height: 1.7; }
+    .about-visual { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #f8f1e9; margin-bottom: 14px; }
+    .mission-card .about-visual { margin-bottom: 22px; }
+    .about-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .mission-card:hover .about-visual img, .value-item:hover .about-visual img { transform: scale(1.015); }
     .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .value-item { background: #fcf8f2; padding: 18px 16px; border-radius: 24px; box-shadow: 0 6px 18px -6px rgba(166,124,82,0.06); border: 1px solid rgba(166,124,82,0.06); text-align: center; transition: transform 0.3s, box-shadow 0.3s; animation: fadeUp 0.6s ease-out both; }
+    .value-item { background: #fffdf9; padding: 0 0 20px; overflow: hidden; border-radius: 24px; box-shadow: 0 10px 26px -18px rgba(90,64,48,0.18); border: 1px solid rgba(166,124,82,0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; animation: fadeUp 0.6s ease-out both; }
     .value-item:nth-child(1) { animation-delay: 0.1s; } .value-item:nth-child(2) { animation-delay: 0.2s; } .value-item:nth-child(3) { animation-delay: 0.3s; }
-    .value-item:hover { transform: translateY(-6px); box-shadow: 0 12px 28px -8px rgba(166,124,82,0.15); }
-    .value-item .value-icon { font-size: 1.5rem; color: #c49a6c; margin-bottom: 6px; display: block; transition: transform 0.3s; }
-    .value-item:hover .value-icon { transform: scale(1.2) rotate(-5deg); }
-    .value-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: #3d2c1e; margin-bottom: 4px; }
-    .value-item p { font-size: 0.85rem; color: #6b5544; line-height: 1.5; }
+    .value-item:hover { transform: translateY(-5px); box-shadow: 0 16px 32px -18px rgba(90,64,48,0.24); }
+    .value-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: #3d2c1e; margin: 2px 0 6px; padding: 0 18px; }
+    .value-item p { font-size: 0.85rem; color: #6b5544; line-height: 1.5; padding: 0 18px; }
+
+    @media (max-width: 760px) {
+      .mission-card { padding: 0 0 22px; }
+      .mission-card p { padding: 0 18px; }
+      .value-item { padding: 0 0 18px; }
+      .value-item h3, .value-item p { padding-left: 16px; padding-right: 16px; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
 
     /* ---------- SERVICES ---------- */
     .services { padding: 20px 0 20px; margin-bottom: 10px; animation: fadeUp 0.8s ease-out 0.3s both; }
@@ -1462,7 +1471,7 @@
 
     <section class="about" id="about">
       <div class="section-header-ai"><div class="about-header"><h2><span data-i18n="about-title">Cine suntem?</span></h2><div class="divider"></div></div><button class="ai-read-btn" type="button" onclick="readSection('about', this)" data-read-kind="section" data-i18n-aria="read-section" aria-label="Citește această secțiune"><i class="fas fa-head-side-brain"></i> <span class="speech-label" data-i18n="listen">Ascultă</span></button></div>
-      <div class="about-content"><div class="mission-card"><span class="big-icon"><i class="fas fa-hands-holding-heart"></i></span><p data-i18n-html="about-text"></p></div><div class="values-grid"><div class="value-item"><span class="value-icon"><i class="fas fa-hand-holding-heart"></i></span><h3 data-i18n="value1-title"></h3><p data-i18n="value1-desc"></p></div><div class="value-item"><span class="value-icon"><i class="fas fa-seedling"></i></span><h3 data-i18n="value2-title"></h3><p data-i18n="value2-desc"></p></div><div class="value-item"><span class="value-icon"><i class="fas fa-dove"></i></span><h3 data-i18n="value3-title"></h3><p data-i18n-html="value3-desc"></p></div></div></div>
+      <div class="about-content"><div class="mission-card"><div class="about-visual about-visual-mission"><img src="images/about-mission.webp" alt="" loading="lazy" decoding="async"></div><p data-i18n-html="about-text"></p></div><div class="values-grid"><div class="value-item"><div class="about-visual"><img src="images/about-presence.webp" alt="" loading="lazy" decoding="async"></div><h3 data-i18n="value1-title"></h3><p data-i18n="value1-desc"></p></div><div class="value-item"><div class="about-visual"><img src="images/about-regeneration.webp" alt="" loading="lazy" decoding="async"></div><h3 data-i18n="value2-title"></h3><p data-i18n="value2-desc"></p></div><div class="value-item"><div class="about-visual"><img src="images/about-faith.webp" alt="" loading="lazy" decoding="async"></div><h3 data-i18n="value3-title"></h3><p data-i18n-html="value3-desc"></p></div></div></div>
     </section>
 
     <section class="services" id="services">
