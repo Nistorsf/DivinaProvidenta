@@ -1403,6 +1403,36 @@
         padding-top: 42px;
       }
     }
+  
+/* Community information assistant and guided contact intake */
+.community-assistant{padding:24px 0 30px;scroll-margin-top:90px}
+.assistant-panel{border-radius:26px;background:linear-gradient(135deg,#fffdf8,#f6ecdf);border:1px solid rgba(166,124,82,.18);padding:clamp(18px,3vw,30px);box-shadow:0 12px 36px rgba(70,50,35,.07)}
+.assistant-heading{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.assistant-logo{display:grid;place-items:center;background:#e8d8c4;color:#68472e;width:48px;height:48px;border-radius:15px;font-size:1.25rem}
+.community-assistant h2{font:600 clamp(1.35rem,3vw,1.9rem)/1.2 'Playfair Display',serif;color:#3d2c1e}
+.assistant-help,.assistant-privacy{font-size:.85rem;color:#725947;line-height:1.65}
+.assistant-quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.assistant-quick button{padding:9px 13px;border-radius:24px;border:1px solid #dbc8b1;color:#68462f;background:#fff;cursor:pointer;font:600 .82rem 'Inter',sans-serif;transition:background .2s}
+.assistant-quick button:hover,.assistant-quick button:focus-visible{background:#f6e7d3;outline-offset:2px}
+.assistant-entry{display:flex;gap:9px;margin:12px 0}
+.assistant-entry input{flex:1;min-width:0;min-height:44px;border-radius:13px;background:#fff;border:1px solid #d9c7b3;padding:11px 13px;font:inherit;color:#3d2c1e}
+.assistant-entry button,.assistant-listen{min-height:44px;padding:9px 17px;border:0;border-radius:12px;background:#825a3a;color:#fff;cursor:pointer;font-weight:700}
+.assistant-entry button:disabled,.assistant-listen:disabled{opacity:.5;cursor:not-allowed}
+.assistant-answer{display:none;background:#fff;border:1px solid #e8d9ca;border-left:4px solid #a67c52;border-radius:16px;padding:16px;margin:16px 0 10px}
+.assistant-answer.visible{display:block}
+.assistant-answer p{color:#463627;line-height:1.72;margin:0 0 8px}
+.assistant-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.assistant-sources a{font-size:.8rem;color:#71502f;text-decoration:underline;text-underline-offset:3px}
+.assistant-audio-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
+.assistant-audio-row select{background:#fff;color:#463627;border:1px solid #d9c7b3;border-radius:10px;padding:9px;min-height:40px}
+.assistant-audio-note{font-size:.76rem;color:#75614f}
+.guided-topic{display:block;margin:0 0 12px}
+.guided-topic select{width:100%;background:#fcf8f2;color:#3d2c1e;border:1px solid rgba(166,124,82,.2);border-radius:14px;padding:10px;font:inherit}
+.guided-hint{background:#fffaf1;border-radius:12px;border:1px solid #eee1d0;color:#71533b;font-size:.81rem;line-height:1.55;padding:9px 12px;margin:8px 0 12px}
+.guided-consent{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;color:#5f4d40;margin:11px 0;line-height:1.48}
+.guided-consent input{margin-top:4px;flex-shrink:0;width:17px;height:17px}
+@media(max-width:520px){.assistant-entry{flex-wrap:wrap}.assistant-entry button{width:100%}.assistant-logo{width:40px;height:40px}}
+
   </style>
 </head>
 <body>
@@ -1421,6 +1451,7 @@
           <a href="#home" class="active"><i class="fas fa-home"></i><span data-i18n="nav-home">Acasă</span></a>
           <a href="#about"><i class="fas fa-users"></i><span data-i18n="nav-about">Cine suntem</span></a>
           <a href="#services"><i class="fas fa-hand-holding-heart"></i><span data-i18n="nav-services">Servicii</span></a>
+          <a href="#assistant"><i class="fas fa-comments" aria-hidden="true"></i><span>Întrebări</span></a>
           <a href="#team"><i class="fas fa-user-friends"></i><span data-i18n="nav-team">Echipa</span></a>
           <a href="#gropnita"><i class="fas fa-landmark"></i><span data-i18n="nav-gropnita">Gropnița</span></a>
           <a href="#gallery"><i class="fas fa-images"></i><span data-i18n="nav-gallery">Galerie</span></a>
@@ -1474,6 +1505,27 @@
       <div class="services-intro"><i class="fas fa-heart"></i> <span data-i18n-html="services-intro"></span> <i class="fas fa-heart"></i></div>
       <div class="service-card"><span class="service-icon"><i class="fas fa-users"></i></span><h3 data-i18n="service-title"></h3><div class="service-sub"><i class="fas fa-quote-left" style="color:#c49a6c;font-size:0.8rem;"></i> <span data-i18n="service-sub"></span> <i class="fas fa-quote-right" style="color:#c49a6c;font-size:0.8rem;"></i></div><p data-i18n-html="service-desc"></p><h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#a67c52;margin:12px 0 8px;"><i class="fas fa-gift"></i> <span data-i18n="service-offer"></span></h4><ul class="service-features"><li><i class="fas fa-paint-brush"></i><span data-i18n-html="service-feature1"></span></li><li><i class="fas fa-comments"></i><span data-i18n="service-feature2"></span></li><li><i class="fas fa-tools"></i><span data-i18n="service-feature3"></span></li><li><i class="fas fa-book-open"></i><span data-i18n="service-feature4"></span></li><li><i class="fas fa-bus"></i><span data-i18n-html="service-feature5"></span></li></ul></div>
     </section>
+
+<section class="community-assistant" id="assistant" aria-labelledby="assistant-title">
+ <div class="assistant-panel">
+  <div class="assistant-heading"><span class="assistant-logo" aria-hidden="true"><i class="fas fa-comments"></i></span><div><h2 id="assistant-title" data-addon="title">Întreabă Asociația</h2><p class="assistant-help" data-addon="subtitle">Răspunsuri din informațiile publicate pe site, cu surse verificabile.</p></div></div>
+  <div class="assistant-quick" id="assistantQuick">
+   <button type="button" data-topic="services" data-addon="q-services">Ce activități oferă centrul?</button>
+   <button type="button" data-topic="volunteering" data-addon="q-volunteering">Cum devin voluntar?</button>
+   <button type="button" data-topic="tax" data-addon="q-tax">Cum redirecționez 3,5%?</button>
+   <button type="button" data-topic="contact" data-addon="q-contact">Cum iau legătura?</button>
+  </div>
+  <form id="assistantForm" class="assistant-entry"><input id="assistantQuestion" type="text" minlength="4" maxlength="280" autocomplete="off" aria-label="Întreabă asociația" data-addon-placeholder="ask-placeholder" placeholder="Scrie o întrebare despre asociație…"><button type="submit" id="assistantAsk" data-addon="ask-button">Întreabă</button></form>
+  <div id="assistantAnswer" class="assistant-answer" aria-live="polite"><p id="assistantAnswerText"></p><div id="assistantSources" class="assistant-sources"></div>
+   <div class="assistant-audio-row"><label for="assistantVoice" data-addon="voice-label">Ascultă răspunsul:</label><select id="assistantVoice" aria-label="Tipul vocii">
+      <option value="browser" data-addon="voice-browser">Vocea dispozitivului (gratuit)</option><option value="marin">OpenAI — Marin</option><option value="cedar">OpenAI — Cedar</option>
+    </select><button type="button" class="assistant-listen" id="assistantListen" data-addon="listen">Ascultă</button></div>
+   <p class="assistant-audio-note" id="assistantVoiceNote" data-addon="voice-note">Vocile OpenAI sunt generate artificial; pot necesita activare și costuri API.</p>
+  </div>
+  <p class="assistant-privacy" data-addon="privacy">Nu introduce CNP, date medicale sau alte informații sensibile. Întrebările libere pot fi procesate printr-un serviciu AI extern, dacă este activat.</p>
+ </div>
+</section>
+
 
     <section class="team" id="team">
       <div class="section-header-ai"><div class="team-header"><h2><span data-i18n="team-title"></span></h2><div class="divider"></div></div><button class="ai-read-btn" type="button" onclick="readSection('team', this)" data-read-kind="section" data-i18n-aria="read-section"><i class="fas fa-head-side-brain"></i> <span class="speech-label" data-i18n="listen"></span></button></div>
@@ -1607,7 +1659,11 @@
       </div>
     </section>
 
-    <section class="contact" id="contact"><div class="section-header-ai"><div class="contact-header"><h2><span data-i18n="contact-title"></span></h2><div class="divider"></div></div><button class="ai-read-btn" type="button" onclick="readSection('contact', this)" data-read-kind="section" data-i18n-aria="read-section"><i class="fas fa-head-side-brain"></i> <span class="speech-label" data-i18n="listen"></span></button></div><div class="contact-wrapper"><div class="contact-info"><span class="contact-icon"><i class="fas fa-envelope-open-text"></i></span><div class="contact-question" data-i18n="contact-question"></div><div class="contact-details"><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span class="label" data-i18n="contact-address-label"></span><a href="https://maps.google.com/?q=Gropnița,+Iași" target="_blank" rel="noopener noreferrer" data-i18n="contact-address"></a></div><div class="contact-item"><i class="fas fa-phone-alt"></i><span class="label" data-i18n="contact-phone-label"></span><a href="tel:+40744760938">0744 760 938</a></div><div class="contact-item"><i class="fas fa-envelope"></i><span class="label" data-i18n="contact-email-label"></span><a href="mailto:asociatiadivinaprovidenta@gmail.com">asociatiadivinaprovidenta@gmail.com</a></div></div><div class="contact-note"><i class="fas fa-heart"></i> <span data-i18n="contact-note"></span> <i class="fas fa-heart"></i></div></div><div class="contact-form-wrapper"><h3><i class="fas fa-pen"></i> <span data-i18n="form-title"></span></h3><form id="contactForm" action="https://formspree.io/f/xvgpolab" method="POST"><div class="form-group"><label for="name"><i class="fas fa-user"></i> <span data-i18n="form-name"></span></label><input type="text" id="name" name="name" data-i18n-placeholder="form-name-placeholder"></div><div class="form-group"><label for="phone"><i class="fas fa-phone"></i> <span data-i18n="form-phone"></span></label><input type="tel" id="phone" name="phone" data-i18n-placeholder="form-phone-placeholder"></div><div class="form-group"><label for="message"><i class="fas fa-comment"></i> <span data-i18n="form-message"></span></label><textarea id="message" name="message" data-i18n-placeholder="form-message-placeholder"></textarea></div><button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> <span data-i18n="form-submit"></span></button></form><div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i><p data-i18n-html="form-success"></p></div></div></div></section>
+    <section class="contact" id="contact"><div class="section-header-ai"><div class="contact-header"><h2><span data-i18n="contact-title"></span></h2><div class="divider"></div></div><button class="ai-read-btn" type="button" onclick="readSection('contact', this)" data-read-kind="section" data-i18n-aria="read-section"><i class="fas fa-head-side-brain"></i> <span class="speech-label" data-i18n="listen"></span></button></div><div class="contact-wrapper"><div class="contact-info"><span class="contact-icon"><i class="fas fa-envelope-open-text"></i></span><div class="contact-question" data-i18n="contact-question"></div><div class="contact-details"><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span class="label" data-i18n="contact-address-label"></span><a href="https://maps.google.com/?q=Gropnița,+Iași" target="_blank" rel="noopener noreferrer" data-i18n="contact-address"></a></div><div class="contact-item"><i class="fas fa-phone-alt"></i><span class="label" data-i18n="contact-phone-label"></span><a href="tel:+40744760938">0744 760 938</a></div><div class="contact-item"><i class="fas fa-envelope"></i><span class="label" data-i18n="contact-email-label"></span><a href="mailto:asociatiadivinaprovidenta@gmail.com">asociatiadivinaprovidenta@gmail.com</a></div></div><div class="contact-note"><i class="fas fa-heart"></i> <span data-i18n="contact-note"></span> <i class="fas fa-heart"></i></div></div><div class="contact-form-wrapper"><h3><i class="fas fa-pen"></i> <span data-i18n="form-title"></span></h3><form id="contactForm" action="https://formspree.io/f/xvgpolab" method="POST"><label class="guided-topic" for="inquiryTopic"><span data-addon="intake">Cu ce te putem ajuta?</span><select name="inquiry_type" id="inquiryTopic" required>
+ <option value="" data-addon="choose">Selectează un subiect</option><option value="volunteer" data-addon="volunteer">Voluntariat</option><option value="center" data-addon="center">Centrul de zi</option>
+ <option value="partnership" data-addon="partnership">Parteneriat / proiect</option><option value="donation" data-addon="donation">Susținere / donație</option><option value="other" data-addon="other">Altă întrebare</option>
+ </select></label><p class="guided-hint" id="inquiryHint">Selectează un subiect pentru a ne ajuta să răspundem mai repede.</p>
+ <input type="hidden" id="inquirySummary" name="routing_summary" /><div class="form-group"><label for="name"><i class="fas fa-user"></i> <span data-i18n="form-name"></span></label><input type="text" id="name" name="name" required maxlength="120" autocomplete="name" data-i18n-placeholder="form-name-placeholder"></div><div class="form-group"><label for="phone"><i class="fas fa-phone"></i> <span data-i18n="form-phone"></span></label><input type="tel" id="phone" name="phone" maxlength="35" autocomplete="tel" data-i18n-placeholder="form-phone-placeholder"></div><div class="form-group"><label for="email" data-addon="email">E-mail (opțional)</label><input type="email" name="email" id="email" maxlength="160" autocomplete="email" placeholder="nume@exemplu.ro"></div><div class="form-group"><label for="message"><i class="fas fa-comment"></i> <span data-i18n="form-message"></span></label><textarea id="message" name="message" required maxlength="1500" data-i18n-placeholder="form-message-placeholder"></textarea></div><label class="guided-consent"><input type="checkbox" name="contact_consent" value="yes" required><span data-addon="consent">Sunt de acord să transmit aceste informații asociației pentru a primi un răspuns. Formular procesat prin Formspree.</span></label><p class="assistant-privacy" data-addon="sensitive">Nu trimite date medicale sau CNP.</p><button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> <span data-i18n="form-submit"></span></button></form><div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i><p data-i18n-html="form-success"></p></div></div></div></section>
 
     <div class="floating-logo-container"><div class="partner-logo"><img loading="lazy" decoding="async" src="images/logo.png" data-i18n-alt="logo-alt"></div></div>
     <footer>
@@ -2025,5 +2081,103 @@
 
     let saved='ro';try{saved=localStorage.getItem('divina-language')||'ro';}catch(e){}applyLanguage(translations[saved]?saved:'ro',false);
   </script>
+
+<script>
+(function(){
+  "use strict";
+  const localized={"ro":{"title":"Întreabă Asociația","subtitle":"Răspunsuri bazate pe informațiile publicate pe site.","q-services":"Ce activități oferă centrul?","q-volunteering":"Cum devin voluntar?","q-tax":"Cum redirecționez 3,5%?","q-contact":"Cum iau legătura?","ask-placeholder":"Scrie o întrebare despre asociație…","ask-button":"Întreabă","voice-label":"Ascultă răspunsul:","voice-browser":"Vocea dispozitivului (gratuit)","listen":"Ascultă","stop":"Oprește","voice-note":"Vocile OpenAI sunt generate artificial și necesită activarea serviciului.","privacy":"Nu introduce CNP, date medicale sau alte informații sensibile. Întrebările libere pot fi procesate printr-un serviciu AI extern, dacă este activat.","loading":"Caut în informațiile publicate…","unavailable":"Nu am găsit un răspuns confirmat în informațiile publicate. Te rugăm să ne contactezi.","disabled":"Vocea AI nu este încă activată. Folosesc vocea dispozitivului.","intake":"Cu ce te putem ajuta?","choose":"Selectează un subiect","volunteer":"Vreau să fiu voluntar","center":"Centrul de zi","partnership":"Parteneriat / proiect","donation":"Sprijin / donație","other":"Altă întrebare","hint":"Selectează un subiect pentru a ne ajuta să răspundem mai repede.","email":"E-mail (opțional)","consent":"Sunt de acord să transmit aceste informații asociației pentru a primi un răspuns. Formular procesat prin Formspree.","sensitive":"Nu trimite date medicale sau CNP.","reach":"Completează un număr de telefon sau o adresă de e-mail.","tips":{"volunteer":"Spune-ne ce activități îți plac și când ai fi disponibil.","center":"Întreabă despre program, activități sau posibilitatea de participare.","partnership":"Descrie organizația, tipul colaborării și perioada dorită.","donation":"Spune-ne cum dorești să sprijini asociația.","other":"Descrie pe scurt întrebarea sau solicitarea ta."}},"en":{"title":"Ask the Association","subtitle":"Answers based on published website information.","q-services":"What does the centre offer?","q-volunteering":"How can I volunteer?","q-tax":"How can I redirect 3.5% tax?","q-contact":"How can I contact you?","ask-placeholder":"Ask about the association…","ask-button":"Ask","voice-label":"Listen to the answer:","voice-browser":"Device voice (free)","listen":"Listen","stop":"Stop","voice-note":"OpenAI voices are AI-generated and require the service to be enabled.","privacy":"Do not enter medical data, national IDs or sensitive information. Free-text questions may be processed by an external AI service if enabled.","loading":"Checking the published sources…","unavailable":"No verified answer found. Please contact the association.","disabled":"AI voice is not active yet. Using the device voice.","intake":"How can we help?","choose":"Choose a topic","volunteer":"I'd like to volunteer","center":"Senior day centre","partnership":"Partnership / project","donation":"Support / donation","other":"Other question","hint":"Select a topic to help us reply more quickly.","email":"Email (optional)","consent":"I consent to sending this information to the association for a reply. The form is processed by Formspree.","sensitive":"Do not share medical data or national ID numbers.","reach":"Provide a phone number or an email address.","tips":{"volunteer":"Tell us about your interests and availability.","center":"Ask about the schedule, activities, or joining.","partnership":"Describe your organisation and possible collaboration.","donation":"Tell us how you would like to support us.","other":"Briefly describe your question."}},"fr":{"title":"Questionner l'association","subtitle":"Réponses fondées sur les informations publiées.","q-services":"Quelles sont les activités ?","q-volunteering":"Comment devenir bénévole ?","q-tax":"Comment affecter les 3,5 % ?","q-contact":"Comment vous contacter ?","ask-placeholder":"Posez une question…","ask-button":"Envoyer","voice-label":"Écouter la réponse :","voice-browser":"Voix de l'appareil (gratuite)","listen":"Écouter","stop":"Arrêter","voice-note":"Les voix OpenAI sont générées par IA et nécessitent une activation.","privacy":"Ne saisissez pas de données médicales ou personnelles sensibles. Les questions libres peuvent être traitées par une IA externe si elle est activée.","loading":"Recherche dans les sources…","unavailable":"Aucune réponse vérifiée trouvée. Contactez l'association.","disabled":"Voix IA indisponible. Utilisation de la voix de l'appareil.","intake":"Comment pouvons-nous aider ?","choose":"Choisissez un sujet","volunteer":"Bénévolat","center":"Centre de jour","partnership":"Partenariat / projet","donation":"Soutien / don","other":"Autre question","hint":"Choisissez un sujet pour faciliter notre réponse.","email":"E-mail (facultatif)","consent":"J'accepte de transmettre ces informations à l'association pour recevoir une réponse. Formulaire traité par Formspree.","sensitive":"Ne partagez pas de données médicales.","reach":"Indiquez un téléphone ou un e-mail.","tips":{"volunteer":"Précisez vos centres d'intérêt et disponibilités.","center":"Demandez les horaires ou les activités.","partnership":"Décrivez votre organisation et votre projet.","donation":"Précisez comment vous souhaitez nous aider.","other":"Décrivez brièvement votre question."}},"de":{"title":"Fragen an den Verein","subtitle":"Antworten anhand veröffentlichter Informationen.","q-services":"Welche Aktivitäten gibt es?","q-volunteering":"Wie werde ich ehrenamtlich tätig?","q-tax":"Wie funktioniert die 3,5%-Umleitung?","q-contact":"Wie erreiche ich Sie?","ask-placeholder":"Frage zum Verein eingeben…","ask-button":"Fragen","voice-label":"Antwort anhören:","voice-browser":"Gerätestimme (kostenlos)","listen":"Anhören","stop":"Stopp","voice-note":"OpenAI-Stimmen werden mit KI erzeugt und müssen aktiviert werden.","privacy":"Keine medizinischen oder sensiblen Daten eingeben. Freitextfragen können bei Aktivierung extern durch KI verarbeitet werden.","loading":"Veröffentlichte Quellen werden geprüft…","unavailable":"Keine bestätigte Antwort gefunden. Bitte kontaktieren Sie uns.","disabled":"KI-Stimme nicht aktiviert. Die Gerätestimme wird verwendet.","intake":"Wobei können wir helfen?","choose":"Thema wählen","volunteer":"Ehrenamt","center":"Seniorenzentrum","partnership":"Partnerschaft / Projekt","donation":"Unterstützung / Spende","other":"Andere Frage","hint":"Wählen Sie ein Thema für eine schnellere Antwort.","email":"E-Mail (optional)","consent":"Ich stimme der Übermittlung meiner Angaben an den Verein zu. Verarbeitung über Formspree.","sensitive":"Keine medizinischen Daten teilen.","reach":"Bitte Telefon oder E-Mail angeben.","tips":{"volunteer":"Nennen Sie Interessen und Verfügbarkeit.","center":"Fragen Sie nach Öffnungszeiten oder Aktivitäten.","partnership":"Beschreiben Sie Organisation und Projekt.","donation":"Wie möchten Sie uns unterstützen?","other":"Beschreiben Sie Ihr Anliegen."}},"it":{"title":"Chiedi all'associazione","subtitle":"Risposte basate su informazioni pubblicate.","q-services":"Quali attività offre il centro?","q-volunteering":"Come fare volontariato?","q-tax":"Come destinare il 3,5%?","q-contact":"Come contattarvi?","ask-placeholder":"Fai una domanda…","ask-button":"Invia","voice-label":"Ascolta la risposta:","voice-browser":"Voce del dispositivo (gratis)","listen":"Ascolta","stop":"Stop","voice-note":"Le voci OpenAI sono generate dall'IA e richiedono l'attivazione.","privacy":"Non inserire dati medici o sensibili. Le domande libere possono essere elaborate da un servizio IA esterno, se abilitato.","loading":"Controllo le fonti pubblicate…","unavailable":"Nessuna risposta verificata. Contatta l'associazione.","disabled":"Voce IA non attiva. Uso la voce del dispositivo.","intake":"Come possiamo aiutarti?","choose":"Scegli un argomento","volunteer":"Volontariato","center":"Centro per anziani","partnership":"Collaborazione / progetto","donation":"Sostegno / donazione","other":"Altra domanda","hint":"Scegli un argomento per una risposta più rapida.","email":"E-mail (opzionale)","consent":"Acconsento all'invio dei dati all'associazione per ricevere risposta. Modulo gestito da Formspree.","sensitive":"Non condividere dati medici.","reach":"Inserisci telefono o e-mail.","tips":{"volunteer":"Indica interessi e disponibilità.","center":"Chiedi orari e attività.","partnership":"Descrivi l'organizzazione e la collaborazione.","donation":"Come desideri sostenerci?","other":"Descrivi brevemente la richiesta."}},"es":{"title":"Pregunta a la asociación","subtitle":"Respuestas basadas en información publicada.","q-services":"¿Qué actividades hay?","q-volunteering":"¿Cómo ser voluntario?","q-tax":"¿Cómo destinar el 3,5 %?","q-contact":"¿Cómo contactar?","ask-placeholder":"Haz una pregunta…","ask-button":"Preguntar","voice-label":"Escuchar respuesta:","voice-browser":"Voz del dispositivo (gratis)","listen":"Escuchar","stop":"Detener","voice-note":"Las voces OpenAI se generan con IA y requieren activación.","privacy":"No compartas datos médicos o sensibles. Las preguntas libres pueden procesarse mediante IA externa si se activa.","loading":"Consultando las fuentes…","unavailable":"No hay respuesta verificada. Contacta con la asociación.","disabled":"La voz de IA no está activa. Uso la voz del dispositivo.","intake":"¿Cómo podemos ayudarte?","choose":"Elige un tema","volunteer":"Voluntariado","center":"Centro de mayores","partnership":"Colaboración / proyecto","donation":"Ayuda / donación","other":"Otra pregunta","hint":"Elige un tema para una respuesta más rápida.","email":"Correo (opcional)","consent":"Autorizo el envío de mis datos a la asociación para recibir respuesta. Formulario procesado por Formspree.","sensitive":"No compartas datos médicos.","reach":"Indica teléfono o correo.","tips":{"volunteer":"Indica tus intereses y disponibilidad.","center":"Pregunta por horarios y actividades.","partnership":"Describe la organización y la colaboración.","donation":"Indica cómo deseas ayudar.","other":"Describe brevemente tu consulta."}}};
+  const facts={"services":{"url":"#services","title":"Clubul de Seniori","ro":"Clubul de Seniori oferă activități și ateliere, socializare și sprijin reciproc. Pentru programul actual și înscrieri, contactează direct asociația.","en":"The senior club offers activities, workshops and opportunities to socialise. Contact the association for current schedules and joining.","fr":"Le club des seniors propose des activités, des ateliers et des rencontres. Contactez l'association pour les horaires.","de":"Der Seniorenclub bietet Aktivitäten, Workshops und Begegnungen. Informationen zu aktuellen Terminen erhalten Sie beim Verein.","it":"Il club per anziani propone attività, laboratori e incontri. Contatta l'associazione per gli orari.","es":"El club de mayores ofrece actividades, talleres y encuentros. Consulta los horarios con la asociación."},"volunteering":{"url":"#team","title":"Echipa și voluntariatul","ro":"Poți sprijini activitățile pentru seniori prin voluntariat. Trimite un mesaj în formularul de contact și selectează Voluntariat. Disponibilitatea locurilor nu este confirmată.","en":"You can support seniors through volunteering. Use the contact form and choose Volunteering; current vacancies are not confirmed.","fr":"Vous pouvez soutenir les seniors comme bénévole. Utilisez le formulaire de contact; les places disponibles ne sont pas confirmées.","de":"Sie können Senioren ehrenamtlich unterstützen. Nutzen Sie das Kontaktformular; freie Stellen sind nicht bestätigt.","it":"Puoi aiutare gli anziani come volontario. Usa il modulo di contatto; i posti attuali non sono confermati.","es":"Puedes apoyar a las personas mayores como voluntario. Usa el formulario de contacto; las plazas no están confirmadas."},"tax":{"url":"#support","title":"Susține-ne","ro":"Folosește formularul online de redirecționare 3,5% din secțiunea Susține-ne: https://redirectioneaza.ro/asociatia-divina-providenta/ . Verifică acolo condițiile și termenele valabile.","en":"Find the 3.5% income tax redirection form in the Support section: https://redirectioneaza.ro/asociatia-divina-providenta/ . Check current conditions and deadlines there.","fr":"Le formulaire de redirection de 3,5 % se trouve dans Soutenez-nous : https://redirectioneaza.ro/asociatia-divina-providenta/ . Vérifiez les conditions actuelles.","de":"Das Formular zur 3,5%-Steuerumleitung befindet sich unter Unterstützen: https://redirectioneaza.ro/asociatia-divina-providenta/ . Prüfen Sie die aktuellen Bedingungen.","it":"Il modulo del 3,5% si trova in Sostienici: https://redirectioneaza.ro/asociatia-divina-providenta/ . Controlla i requisiti attuali.","es":"El formulario del 3,5 % está en Apóyanos: https://redirectioneaza.ro/asociatia-divina-providenta/ . Consulta las condiciones vigentes."},"contact":{"url":"#contact","title":"Contact","ro":"Sediul este în satul Săveni, comuna Gropnița, județul Iași. Telefon: +40 744 760 938. E-mail: asociatiadivinaprovidenta@gmail.com. Poți utiliza și formularul de contact.","en":"Find us in Săveni village, Gropnița commune, Iași. Phone: +40 744 760 938. Email: asociatiadivinaprovidenta@gmail.com. You can also use the contact form.","fr":"Nous sommes à Săveni, commune de Gropnița, Iași. Téléphone : +40 744 760 938. E-mail : asociatiadivinaprovidenta@gmail.com.","de":"Adresse: Săveni, Gemeinde Gropnița, Iași. Telefon: +40 744 760 938. E-Mail: asociatiadivinaprovidenta@gmail.com.","it":"Sede: Săveni, comune di Gropnița, Iași. Telefono: +40 744 760 938. E-mail: asociatiadivinaprovidenta@gmail.com.","es":"Sede: Săveni, comuna de Gropnița, Iași. Teléfono: +40 744 760 938. Correo: asociatiadivinaprovidenta@gmail.com."}};
+  const answers=document.getElementById('assistantAnswer');
+  const answerText=document.getElementById('assistantAnswerText');
+  const answerSources=document.getElementById('assistantSources');
+  const topicSelect=document.getElementById('inquiryTopic');
+  const topicHint=document.getElementById('inquiryHint');
+  const contact=document.getElementById('contactForm');
+  const voiceChoice=document.getElementById('assistantVoice');
+  const listenButton=document.getElementById('assistantListen');
+  const askButton=document.getElementById('assistantAsk');
+  const note=document.getElementById('assistantVoiceNote');
+  let lastTopic=null,lastAnswer="",aiAudio=null,aiBusy=false;
+  const language=()=>localized[document.documentElement.lang]?document.documentElement.lang:"ro";
+  const dict=()=>localized[language()];
+  function translate(){
+    document.querySelectorAll("[data-addon]").forEach(el=>{const key=el.dataset.addon;if(dict()[key])el.textContent=dict()[key];});
+    document.querySelectorAll("[data-addon-placeholder]").forEach(el=>{el.placeholder=dict()[el.dataset.addonPlaceholder]||"";});
+    topicHint.textContent=dict().tips[topicSelect.value]||dict().hint;
+    if(!aiBusy)listenButton.textContent=dict().listen;
+    if(aiAudio){aiAudio.pause();aiAudio=null;}
+  }
+  new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  translate();
+  function links(arr){
+    answerSources.replaceChildren();
+    for(const source of arr){
+      if(!/^#(about|services|team|support|contact|erasmus|news)$/.test(source.url))continue;
+      const a=document.createElement("a");a.href=source.url;a.textContent=source.title;answerSources.appendChild(a);
+    }
+  }
+  function show(text,sources=[],topic=null){
+    lastTopic=topic;lastAnswer=text;
+    answerText.textContent=text;links(sources);
+    answers.classList.add("visible");
+  }
+  document.getElementById("assistantQuick").addEventListener("click",event=>{
+    const btn=event.target.closest("button[data-topic]");if(!btn)return;
+    const topic=btn.dataset.topic,data=facts[topic];if(!data)return;
+    document.getElementById("assistantQuestion").value="";
+    show(data[language()]||data.ro,[{title:data.title,url:data.url}],topic);
+  });
+  document.getElementById("assistantForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const value=document.getElementById("assistantQuestion").value.trim();
+    if(value.length<4||value.length>280)return;
+    if(/\b\d{13}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(value)){show(dict().unavailable);return;}
+    askButton.disabled=true;show(dict().loading);
+    try{
+      const response=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:value,lang:language()})});
+      if(!response.ok)throw new Error("Unavailable");
+      const result=await response.json();
+      if(typeof result.answer!=="string"||result.answer.length>1500)throw new Error("Invalid result");
+      show(result.answer,Array.isArray(result.sources)?result.sources:[],null);
+    }catch{show(dict().unavailable);}finally{askButton.disabled=false;}
+  });
+  topicSelect.addEventListener("change",()=>{topicHint.textContent=dict().tips[topicSelect.value]||dict().hint;});
+  contact.addEventListener("submit",event=>{
+    const email=(document.getElementById("email")?.value||"").trim();
+    const phone=(document.getElementById("phone")?.value||"").trim();
+    if(!email&&!phone){event.preventDefault();event.stopImmediatePropagation();alert(dict().reach);return;}
+    const type=topicSelect.value;
+    document.getElementById("inquirySummary").value="Topic: "+type+" | Language: "+language()+" | Contact: "+(email?"email":"phone");
+  },true);
+  voiceChoice.addEventListener("change",()=>{if(aiAudio){aiAudio.pause();aiAudio=null;}if(typeof stopSpeech==="function")stopSpeech();});
+  listenButton.addEventListener("click",async()=>{
+    if(aiAudio){aiAudio.pause();aiAudio=null;listenButton.textContent=dict().listen;return;}
+    if(!lastAnswer)return;
+    if(voiceChoice.value==="browser"||!lastTopic){
+      if(typeof speakText==="function")speakText(lastAnswer,listenButton);
+      return;
+    }
+    aiBusy=true;listenButton.disabled=true;
+    try{
+      const url="/api/speak?"+new URLSearchParams({topic:lastTopic,lang:language(),voice:voiceChoice.value});
+      const resp=await fetch(url);
+      if(!resp.ok)throw new Error("AI voice unavailable");
+      const contentType=resp.headers.get("content-type")||"";
+      if(!contentType.includes("audio/"))throw new Error("Not audio");
+      const blob=await resp.blob();
+      const objectURL=URL.createObjectURL(blob);
+      const audio=new Audio(objectURL);aiAudio=audio;
+      audio.addEventListener("ended",()=>{URL.revokeObjectURL(objectURL);aiAudio=null;listenButton.textContent=dict().listen;},{once:true});
+      audio.addEventListener("error",()=>{URL.revokeObjectURL(objectURL);aiAudio=null;listenButton.textContent=dict().listen;},{once:true});
+      await audio.play();listenButton.textContent=dict().stop;
+    }catch{
+      note.textContent=dict().disabled;
+      if(typeof speakText==="function")speakText(lastAnswer,listenButton);
+    }finally{aiBusy=false;listenButton.disabled=false;}
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&aiAudio){aiAudio.pause();aiAudio=null;}});
+})();
+</script>
+
 </body>
 </html>
