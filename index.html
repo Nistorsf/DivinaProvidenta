@@ -2097,7 +2097,9 @@
   const listenButton=document.getElementById('assistantListen');
   const askButton=document.getElementById('assistantAsk');
   const note=document.getElementById('assistantVoiceNote');
-  let lastTopic=null,lastAnswer="",aiAudio=null,aiBusy=false;
+  let lastTopic=null,lastAnswer="",aiAudio=null,aiBusy=false,aiUrl=null;
+  const audioSlot=document.createElement("div");audioSlot.style.cssText="margin-top:10px";listenButton.closest(".assistant-audio-row").after(audioSlot);
+  function clearAiAudio(){if(aiAudio)aiAudio.pause();aiAudio=null;audioSlot.replaceChildren();if(aiUrl){URL.revokeObjectURL(aiUrl);aiUrl=null;}listenButton.textContent=dict().listen;}
   const language=()=>localized[document.documentElement.lang]?document.documentElement.lang:"ro";
   const dict=()=>localized[language()];
   function translate(){
@@ -2106,7 +2108,7 @@
     document.querySelectorAll("[data-addon-placeholder]").forEach(el=>{el.placeholder=dict()[el.dataset.addonPlaceholder]||"";});
     topicHint.textContent=dict().tips[topicSelect.value]||dict().hint;
     if(!aiBusy)listenButton.textContent=dict().listen;
-    if(aiAudio){aiAudio.pause();aiAudio=null;}
+    if(aiAudio)clearAiAudio();
   }
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   translate();
@@ -2118,7 +2120,7 @@
     }
   }
   function show(text,sources=[],topic=null){
-    lastTopic=topic;lastAnswer=text;
+    if(aiAudio)clearAiAudio();lastTopic=topic;lastAnswer=text;
     answerText.textContent=text;links(sources);
     answers.classList.add("visible");
   }
@@ -2150,9 +2152,9 @@
     const type=topicSelect.value;
     document.getElementById("inquirySummary").value="Topic: "+type+" | Language: "+language()+" | Contact: "+(email?"email":"phone");
   },true);
-  voiceChoice.addEventListener("change",()=>{if(aiAudio){aiAudio.pause();aiAudio=null;}if(typeof stopSpeech==="function")stopSpeech();});
+  voiceChoice.addEventListener("change",()=>{clearAiAudio();if(typeof stopSpeech==="function")stopSpeech();});
   listenButton.addEventListener("click",async()=>{
-    if(aiAudio){aiAudio.pause();aiAudio=null;listenButton.textContent=dict().listen;return;}
+    if(aiAudio){clearAiAudio();return;}
     if(!lastAnswer)return;
     if(voiceChoice.value==="browser"||!lastTopic){
       if(typeof speakText==="function")speakText(lastAnswer,listenButton);
@@ -2167,16 +2169,23 @@
       if(!contentType.includes("audio/"))throw new Error("Not audio");
       const blob=await resp.blob();
       const objectURL=URL.createObjectURL(blob);
-      const audio=new Audio(objectURL);aiAudio=audio;
-      audio.addEventListener("ended",()=>{URL.revokeObjectURL(objectURL);aiAudio=null;listenButton.textContent=dict().listen;},{once:true});
-      audio.addEventListener("error",()=>{URL.revokeObjectURL(objectURL);aiAudio=null;listenButton.textContent=dict().listen;},{once:true});
-      await audio.play();listenButton.textContent=dict().stop;
+      const audio=new Audio(objectURL);aiAudio=audio;aiUrl=objectURL;
+      audio.controls=true;audio.style.cssText="width:100%;max-width:410px;display:block";
+      audioSlot.replaceChildren(audio);
+      audio.addEventListener("ended",clearAiAudio,{once:true});
+      audio.addEventListener("error",clearAiAudio,{once:true});
+      try{await audio.play();listenButton.textContent=dict().stop;}
+      catch(playError){
+        if(playError?.name==="NotAllowedError"){
+          note.textContent=({ro:"Apasă ▶ în player pentru a auzi vocea AI.",en:"Tap Play in the audio player to hear the AI voice.",fr:"Appuyez sur Lecture dans le lecteur audio.",de:"Tippen Sie im Audioplayer auf Wiedergabe.",it:"Tocca Play nel lettore audio.",es:"Pulsa Reproducir en el reproductor de audio."})[language()];
+        } else throw playError;
+      }
     }catch{
-      note.textContent=dict().disabled;
+      clearAiAudio();note.textContent=dict().disabled;
       if(typeof speakText==="function")speakText(lastAnswer,listenButton);
     }finally{aiBusy=false;listenButton.disabled=false;}
   });
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&aiAudio){aiAudio.pause();aiAudio=null;}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&aiAudio)clearAiAudio();});
 })();
 </script>
 
