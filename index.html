@@ -1451,7 +1451,7 @@
           <a href="#home" class="active"><i class="fas fa-home"></i><span data-i18n="nav-home">Acasă</span></a>
           <a href="#about"><i class="fas fa-users"></i><span data-i18n="nav-about">Cine suntem</span></a>
           <a href="#services"><i class="fas fa-hand-holding-heart"></i><span data-i18n="nav-services">Servicii</span></a>
-          <a href="#assistant"><i class="fas fa-comments" aria-hidden="true"></i><span>Întrebări</span></a>
+          <a href="#assistant"><i class="fas fa-comments" aria-hidden="true"></i><span data-assistant-nav>Întrebări</span></a>
           <a href="#team"><i class="fas fa-user-friends"></i><span data-i18n="nav-team">Echipa</span></a>
           <a href="#gropnita"><i class="fas fa-landmark"></i><span data-i18n="nav-gropnita">Gropnița</span></a>
           <a href="#gallery"><i class="fas fa-images"></i><span data-i18n="nav-gallery">Galerie</span></a>
@@ -2102,6 +2102,7 @@
   const dict=()=>localized[language()];
   function translate(){
     document.querySelectorAll("[data-addon]").forEach(el=>{const key=el.dataset.addon;if(dict()[key])el.textContent=dict()[key];});
+    const n=document.querySelector("[data-assistant-nav]");if(n)n.textContent=({ro:"Întrebări",en:"Questions",fr:"Questions",de:"Fragen",it:"Domande",es:"Preguntas"})[language()];
     document.querySelectorAll("[data-addon-placeholder]").forEach(el=>{el.placeholder=dict()[el.dataset.addonPlaceholder]||"";});
     topicHint.textContent=dict().tips[topicSelect.value]||dict().hint;
     if(!aiBusy)listenButton.textContent=dict().listen;
