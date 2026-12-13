@@ -58,3 +58,13 @@ test('inline site scripts are valid JS',()=>{
  assert.ok(scripts.length>=2);
  for(const script of scripts){assert.doesNotThrow(()=>new Function(script));}
 });
+
+test('assistant answer has one compact free Ascultă control and no voice picker',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.equal((html.match(/id="assistantListen"/g)||[]).length,1);
+ assert.match(html,/id="assistantListen"[^>]*class=|"assistant-listen ai-read-btn"/);
+ assert.match(html,/speakText\(lastAnswer,listenButton\)/);
+ assert.doesNotMatch(html,/id="assistantVoice"/);
+ assert.doesNotMatch(html,/id="assistantVoiceNote"/);
+ assert.doesNotMatch(html,/id="assistantAnswer"[\s\S]*?<\/div>[\s\S]*?OpenAI — Marin/);
+});
