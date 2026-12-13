@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
   <meta name="description" content="Asociația Divina Providența — Comuna Gropnița, Județul Iași." />
@@ -1681,8 +1681,7 @@
 
     function applyLanguage(lang, persist = true) {
       if (!translations[lang]) lang = 'ro';
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-      isSpeaking = false; activeSpeechButton = null; currentUtterance = null;
+      stopSpeech();
       currentLang = lang;
       document.documentElement.lang = lang;
       document.title = tr('page-title');
@@ -1759,20 +1758,9 @@
       return score;
     }
 
-    async function waitForVoices() {
-      refreshVoices();
-      if (cachedVoices.length) return cachedVoices;
-      for (const delay of [120, 300, 700]) {
-        await new Promise(resolve => setTimeout(resolve, delay));
-        refreshVoices();
-        if (cachedVoices.length) break;
-      }
-      return cachedVoices;
-    }
-
-    async function getBestVoice(lang) {
-      await waitForVoices();
-      const ranked = cachedVoices
+    function getBestVoice(lang) {
+      // Start inside the click gesture even when the voice list is still empty.
+      const ranked = refreshVoices()
         .map(v => ({ voice:v, score:voiceScore(v, lang) }))
         .filter(item => item.score >= 0)
         .sort((a, b) => b.score - a.score);
@@ -1877,7 +1865,7 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    async function speakText(text, buttonElement) {
+    function speakText(text, buttonElement) {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
         alert(tr('speech-unsupported'));
         return;
@@ -1902,29 +1890,34 @@
 
       // Important mobile fallback: getVoices() may be empty even when the phone can speak.
       // In that case we leave utterance.voice unset and use only the correct BCP-47 language.
-      const voice = await getBestVoice(currentLang);
-      if (sessionId !== speechSessionId || !isSpeaking) return;
+      speakQueueChunk(getBestVoice(currentLang), sessionId);
+    }
 
-      window.speechSynthesis.cancel();
-      setTimeout(() => speakQueueChunk(voice, sessionId, true), 90);
+    window.addEventListener('pagehide', stopSpeech);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isSpeaking) stopSpeech();
+    });
+
+    function readableText(element) {
+      const clone = element.cloneNode(true);
+      clone.querySelectorAll('button, form, [hidden], [aria-hidden="true"], script, style')
+        .forEach(node => node.remove());
+      // Detached nodes lack the line breaks provided by rendered innerText.
+      clone.querySelectorAll('div, p, li, article, h2, h3, h4, br').forEach(node => {
+        node.before(' ');
+        node.after(' ');
+      });
+      return clone.textContent.replace(/\s+/g, ' ').trim();
     }
 
     function readSection(sectionId, button) {
       const section = document.getElementById(sectionId);
-      if (!section) return;
-      const clone = section.cloneNode(true);
-      clone.querySelectorAll('.ai-read-btn').forEach(btn => btn.remove());
-      const text = (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim();
-      speakText(text, button || section.querySelector('.ai-read-btn'));
+      if (section) speakText(readableText(section), button || section.querySelector('.ai-read-btn'));
     }
 
     function readCard(button) {
       const card = button.closest('.news-card');
-      if (!card) return;
-      const clone = card.cloneNode(true);
-      clone.querySelectorAll('.ai-read-btn').forEach(btn => btn.remove());
-      const text = (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim();
-      speakText(text, button);
+      if (card) speakText(readableText(card), button);
     }
 
     function getSeason(){const month=new Date().getMonth();if(month===11||month===0||month===1)return'winter';if(month>=2&&month<=4)return'spring';if(month>=5&&month<=7)return'summer';return'autumn';}
